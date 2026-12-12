@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Personal Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <h1>Create Account</h1>
+        <p>Start managing your personal life.</p>
+
+        <form action="register.php" method="POST">
+            <input type="text" name="full_name"
+                   placeholder="Full Name" required>
+
+            <input type="email" name="email"
+                   placeholder="Email Address" required>
+
+            <input type="password" name="password"
+                   placeholder="Password" minlength="6" required>
+
+            <input type="password" name="confirm_password"
+                   placeholder="Confirm Password" minlength="6" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+    </div>
+
+</body>
+</html>

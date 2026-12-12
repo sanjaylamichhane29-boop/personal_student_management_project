@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Personal Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <h1>Welcome Back!</h1>
+
+        <p>Login to access your personal dashboard.</p>
+
+        <!-- Login Error Notification -->
+        <div id="loginError" class="login-error" style="display: none;">
+            <span id="errorText"></span>
+
+            <button
+                type="button"
+                onclick="document.getElementById('loginError').style.display='none'"
+                aria-label="Close notification"
+            >×</button>
+        </div>
+
+        <form action="login.php" method="POST" accept-charset="UTF-8">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                autocomplete="email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+            >
+
+            <div class="forgot-password">
+                <a href="forgot-password.html">Forgot Password?</a>
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="register.html">Create Account</a>
+        </p>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const params = new URLSearchParams(window.location.search);
+            const message = document.getElementById("loginError");
+            const errorText = document.getElementById("errorText");
+
+            if (params.get("error") === "invalid") {
+
+                errorText.textContent =
+                    "⚠ Incorrect email or password. Please check your details and try again.";
+
+                message.style.display = "flex";
+
+            } else if (params.get("error") === "empty") {
+
+                errorText.textContent =
+                    "⚠ Please enter your email address and password.";
+
+                message.style.display = "flex";
+            }
+
+            if (params.has("error")) {
+                window.history.replaceState(
+                    {},
+                    document.title,
+                    window.location.pathname
+                );
+            }
+
+        });
+    </script>
+
+</body>
+</html>
